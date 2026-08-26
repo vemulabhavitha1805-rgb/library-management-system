@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Borrow Management</title>
+
+
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+
+<link rel="stylesheet" href="/css/style.css">
+
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="sidebar">
+
+
+<h2>📚 LibraFlow</h2>
+
+
+<ul>
+
+
+<li>
+<a href="/dashboard">
+<i class="fa-solid fa-house"></i>
+Dashboard
+</a>
+</li>
+
+
+
+<li>
+<a href="/books-page">
+<i class="fa-solid fa-book"></i>
+Books
+</a>
+</li>
+
+
+
+<li>
+<a href="/members-page">
+<i class="fa-solid fa-users"></i>
+Members
+</a>
+</li>
+
+
+
+<li>
+<a href="/borrow-page">
+<i class="fa-solid fa-book-open"></i>
+Borrow
+</a>
+</li>
+
+
+
+<li>
+<a href="#" onclick="logout(); return false;">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+</li>
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+
+<div class="main-content">
+
+<div id="pageMessage" class="alert alert-danger d-none" role="alert"></div>
+
+
+
+<div class="topbar">
+
+
+<h3>
+📖 Borrow & Return
+</h3>
+
+
+<button
+class="btn btn-primary"
+onclick="openBorrowModal()">
+
+<i class="fa-solid fa-plus"></i>
+
+Issue Book
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="card p-4">
+
+
+<table class="table table-hover table-bordered">
+
+
+<thead class="table-dark">
+
+
+<tr>
+
+<th>ID</th>
+
+<th>Member ID</th>
+
+<th>Book ID</th>
+
+<th>Issue Date</th>
+
+<th>Due Date</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody id="borrowTable">
+
+
+</tbody>
+
+
+
+</table>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<!-- BORROW MODAL -->
+
+
+<div
+class="modal fade"
+id="borrowModal">
+
+
+<div class="modal-dialog">
+
+
+<div class="modal-content">
+
+
+<div class="modal-header">
+
+
+<h5>
+Issue Book
+</h5>
+
+
+<button
+class="btn-close"
+data-bs-dismiss="modal">
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="modal-body">
+
+
+
+<input
+id="member_id"
+class="form-control mb-3"
+placeholder="Member ID">
+
+
+
+<input
+id="book_id"
+class="form-control mb-3"
+placeholder="Book ID">
+
+
+
+<label>
+Issue Date
+</label>
+
+
+<input
+type="date"
+id="issue_date"
+class="form-control mb-3">
+
+
+
+<label>
+Due Date
+</label>
+
+
+<input
+type="date"
+id="due_date"
+class="form-control mb-3">
+
+
+
+</div>
+
+
+
+
+
+
+<div class="modal-footer">
+
+
+<button
+class="btn btn-success"
+onclick="borrowBook()">
+
+Issue Book
+
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<script
+src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+
+<script src="/js/app.js"></script>
+<script src="/js/borrow.js"></script>
+
+
+
+
+
+<script>
+
+
+function openBorrowModal(){
+
+
+const modal =
+new bootstrap.Modal(
+document.getElementById("borrowModal")
+);
+
+
+modal.show();
+
+
+}
+
+
+</script>
+
+
+
+</body>
+
+
+</html>

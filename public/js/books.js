@@ -1,0 +1,12 @@
+let editId = null;
+const field = id => document.getElementById(id);
+document.addEventListener("DOMContentLoaded", () => { loadBooks(); field("searchBox").addEventListener("input", searchBooks); });
+async function loadBooks() { try { renderBooks(await api("/books")); } catch (error) { showPageError(error.message); } }
+function renderBooks(books) { const table = field("bookTable"); table.innerHTML = ""; books.forEach(book => { const row = table.insertRow(); [book.book_id, book.title, book.author, book.category, book.quantity, book.available].forEach(value => row.insertCell().textContent = value); const actions = row.insertCell(); actions.innerHTML = `<button class="btn btn-warning btn-sm me-2" aria-label="Edit ${book.title}"><i class="fa-solid fa-pen"></i></button><button class="btn btn-danger btn-sm" aria-label="Delete ${book.title}"><i class="fa-solid fa-trash"></i></button>`; actions.children[0].onclick = () => editBook(book.book_id); actions.children[1].onclick = () => deleteBook(book.book_id); }); }
+function bookPayload() { return { title: field("title").value.trim(), author: field("author").value.trim(), category: field("category").value.trim(), isbn: field("isbn").value.trim(), publisher: field("publisher").value.trim(), quantity: Number(field("quantity").value) }; }
+async function addBook() { try { const path = editId ? `/books/${editId}` : "/books"; await api(path, { method: editId ? "PUT" : "POST", body: JSON.stringify(bookPayload()) }); clearForm(); closeModal(); loadBooks(); } catch (error) { showPageError(error.message); } }
+async function editBook(id) { try { const book = await api(`/books/${id}`); ["title", "author", "category", "isbn", "publisher", "quantity"].forEach(key => field(key).value = book[key] ?? ""); editId = id; new bootstrap.Modal(field("bookModal")).show(); } catch (error) { showPageError(error.message); } }
+async function deleteBook(id) { if (!confirm("Delete this book?")) return; try { await api(`/books/${id}`, { method: "DELETE" }); loadBooks(); } catch (error) { showPageError(error.message); } }
+async function searchBooks() { const keyword = field("searchBox").value.trim(); try { renderBooks(await api(keyword ? `/books/search?keyword=${encodeURIComponent(keyword)}` : "/books")); } catch (error) { showPageError(error.message); } }
+function clearForm() { ["title", "author", "category", "isbn", "publisher", "quantity"].forEach(key => field(key).value = ""); editId = null; }
+function closeModal() { bootstrap.Modal.getInstance(field("bookModal"))?.hide(); }
